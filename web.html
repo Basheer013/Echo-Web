@@ -2,25 +2,34 @@
 <html>
 <head>
   <title>Echo Web App</title>
+
   <style>
     body {
       font-family: Arial, sans-serif;
       padding: 40px;
       max-width: 600px;
       margin: auto;
+      text-align: center;
     }
+
     input {
       width: 100%;
       padding: 12px;
       font-size: 16px;
       margin-top: 10px;
     }
+
     button {
       margin-top: 15px;
       padding: 12px 20px;
       font-size: 16px;
       cursor: pointer;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
     }
+
     #output {
       margin-top: 20px;
       font-size: 18px;
@@ -33,18 +42,39 @@
 <body>
   <h1>Simple Echo Web Application</h1>
 
-  <label>Enter something:</label>
   <input id="userInput" type="text" placeholder="Type here..." />
 
-  <button onclick="echoText()">Submit</button>
+  <button id="btn">Submit</button>
 
   <p id="output"></p>
 
   <script>
+    const input = document.getElementById("userInput");
+    const output = document.getElementById("output");
+    const button = document.getElementById("btn");
+
     function echoText() {
-      let text = document.getElementById("userInput").value;
-      document.getElementById("output").innerText = "You entered: " + text;
+      let text = input.value.trim();
+
+      if (text === "") {
+        output.innerText = "Please enter something!";
+        output.style.color = "red";
+        return;
+      }
+
+      output.innerText = "You entered: " + text;
+      output.style.color = "green";
+      input.value = "";
     }
+
+    button.addEventListener("click", echoText);
+
+    // Press Enter key support
+    input.addEventListener("keypress", function(e) {
+      if (e.key === "Enter") {
+        echoText();
+      }
+    });
   </script>
 </body>
 </html>
